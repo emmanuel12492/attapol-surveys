@@ -23,6 +23,12 @@ FRONTEND_URL = os.getenv("FRONTEND_URL", "https://attapol-survey1.vercel.app")
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:5174",
+    "http://localhost:5175",
+    "http://localhost:5176",
+    "http://localhost:5177",
+    "http://localhost:5178",
+    "http://localhost:5179",
+    "http://localhost:5180",
     FRONTEND_URL,
     "https://attapol-survey1-emmanuel12492.vercel.app"
 ]
@@ -35,12 +41,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from sqlalchemy import text
+
 @app.get("/")
 async def health_check():
     try:
-        async with engine.begin() as conn:
-            # Simple query to test connection
-            await conn.execute("SELECT 1")
+        async with engine.connect() as conn:
+            # Simple query to test connection using SQLAlchemy text object
+            await conn.execute(text("SELECT 1"))
+            await conn.commit()
         return {
             "status": "healthy",
             "message": "Survey API is running",
